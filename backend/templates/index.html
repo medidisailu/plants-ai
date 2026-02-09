@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medicinal Plant AI Identifier</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}?v=4">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Extra styles for uncertainty list */
+        .uncertain-container {
+            text-align: center;
+        }
+
+        .uncertain-title {
+            color: #d32f2f;
+            margin-bottom: 1rem;
+        }
+
+        .alternative-list {
+            list-style: none;
+            padding: 0;
+            margin-top: 1rem;
+        }
+
+        .alternative-item {
+            background: #fff;
+            margin: 0.5rem 0;
+            padding: 1rem;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        .alt-name {
+            font-weight: 600;
+            color: #2E7D32;
+        }
+
+        .alt-conf {
+            background: #e0e0e0;
+            padding: 0.2rem 0.6rem;
+            border-radius: 12px;
+            font-size: 0.85rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <h1><i class="fas fa-leaf"></i> Medicinal Plant AI</h1>
+            <p>Identify medicinal plants instantly with AI-powered analysis.</p>
+        </header>
+
+        <!-- Main Content Grid -->
+        <main class="grid-layout">
+
+            <!-- Left: Upload Section -->
+            <section class="upload-card">
+                <div class="drop-zone" id="drop-zone">
+                    <div class="icon-container">
+                        <i class="fas fa-cloud-upload-alt"></i>
+                    </div>
+                    <h3>Drag & Drop or Click to Upload</h3>
+                    <p>Supports JPG, PNG</p>
+                    <input type="file" id="file-input" accept="image/*" hidden>
+                </div>
+                <!-- PREVIEW CONTAINER MODIFIED: Ensure remove button works -->
+                <div id="preview-container" class="preview-container hidden">
+                    <img id="image-preview" src="" alt="Preview">
+                    <button id="remove-btn" class="remove-btn" type="button"><i class="fas fa-times"></i></button>
+                </div>
+                <!-- ANALYZE BUTTON MODIFIED -->
+                <button id="analyze-btn" class="action-btn" type="button" disabled>
+                    Analyze Plant <i class="fas fa-search"></i>
+                </button>
+                <p class="note-text"><small>⚠️ AI can make mistakes. Consult an expert before use.</small></p>
+            </section>
+
+            <!-- Right: Results Section -->
+            <section class="results-card hidden" id="results-card">
+
+                <!-- SUCCESS VIEW -->
+                <div id="success-view">
+                    <div class="result-header">
+                        <h2 id="plant-name">Plant Name</h2>
+                        <span class="confidence-badge" id="confidence-badge">98% Match</span>
+                    </div>
+
+                    <p class="scientific-name" id="scientific-name">Scientific Name</p>
+
+                    <div class="info-block">
+                        <h4><i class="fas fa-info-circle"></i> Description</h4>
+                        <p id="description-text">Loading...</p>
+                    </div>
+
+                    <div class="info-block">
+                        <h4><i class="fas fa-first-aid"></i> Medicinal Uses</h4>
+                        <ul id="uses-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+
+                    <!-- ADDED: How To Use Section -->
+                    <div class="info-block">
+                        <h4><i class="fas fa-mortar-pestle"></i> Preparation & Usage</h4>
+                        <ul id="how-to-use-list" class="usage-list">
+                            <li>Loading...</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- UNCERTAIN VIEW -->
+                <div id="uncertain-view" class="hidden uncertain-container">
+                    <h2 class="uncertain-title"><i class="fas fa-exclamation-triangle"></i> Uncertain Prediction</h2>
+                    <p>The model isn't fully confident. Did you mean one of these?</p>
+                    <ul id="alternatives-list" class="alternative-list">
+                        <!-- Items injected via JS -->
+                    </ul>
+                </div>
+
+            </section>
+
+            <!-- Loading State -->
+            <div id="loading-overlay" class="loading-overlay hidden">
+                <div class="spinner"></div>
+                <p>Analyzing biological features...</p>
+            </div>
+
+        </main>
+
+        <footer>
+            <p>© 2026 Medicinal Plant AI Project • Education & Research</p>
+        </footer>
+    </div>
+
+    <!-- Force reload script -->
+    <script src="{{ url_for('static', filename='script.js') }}?v=5"></script>
+</body>
+
+</html>
